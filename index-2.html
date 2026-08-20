@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CV Febri Maharani</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f8dfe4;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #29262d;
+        }
+
+        .cv {
+            position: relative;
+            width: 794px;
+            min-height: 1123px;
+            margin: auto;
+            background: #fff8fa;
+            overflow: hidden;
+            padding: 70px 70px 60px 80px;
+            box-shadow: 0 5px 25px rgba(190, 90, 110, 0.25);
+        }
+
+        /* HIASAN PINK */
+
+        .cv::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            background: #f6c3cc;
+            border-radius: 50%;
+            top: -140px;
+            left: -110px;
+            opacity: 0.8;
+        }
+
+        .cv::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: #f3b3bf;
+            border-radius: 50%;
+            right: -140px;
+            bottom: -140px;
+            opacity: 0.8;
+        }
+
+        /* TITIK-TITIK SUDUT */
+
+        .dots {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            opacity: 0.65;
+            background-image: radial-gradient(#df8292 2px, transparent 2px);
+            background-size: 13px 13px;
+            z-index: 1;
+        }
+
+        .dots.top-left {
+            top: -35px;
+            left: -35px;
+            border-radius: 0 0 100% 0;
+        }
+
+        .dots.top-right {
+            top: 50px;
+            right: 55px;
+            width: 160px;
+            height: 160px;
+            opacity: 0.4;
+            border-radius: 50%;
+        }
+
+        .dots.bottom-right {
+            right: -35px;
+            bottom: -35px;
+            width: 190px;
+            height: 190px;
+            border-radius: 100% 0 0 0;
+        }
+
+        /* NAMA */
+
+        .nama {
+            position: relative;
+            z-index: 2;
+            width: 500px;
+            font-size: 54px;
+            line-height: 1.05;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 65px;
+            color: #d9687c;
+        }
+
+        /* FOTO */
+
+        .foto-box {
+            position: absolute;
+            z-index: 5;
+            top: 95px;
+            right: 70px;
+            width: 190px;
+            height: 190px;
+            border: 9px solid #d9687c;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f6d8de;
+            box-shadow: 0 5px 15px rgba(190, 90, 110, 0.25);
+        }
+
+        .foto-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* JUDUL SECTION */
+
+        .section {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 28px;
+        }
+
+        .section h2 {
+            display: inline-block;
+            font-size: 30px;
+            margin: 0 0 12px 0;
+            padding: 8px 22px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: #d45f74;
+            background: #f7d5dc;
+            border-radius: 25px;
+        }
+
+        /* DATA */
+
+        .data {
+            font-size: 19px;
+            line-height: 1.6;
+            color: #6c6a6e;
+        }
+
+        .data-row {
+            display: flex;
+        }
+
+        .data-row .label {
+            width: 285px;
+        }
+
+        .data-row .isi {
+            flex: 1;
+            color: #777579;
+        }
+
+        .bullet {
+            margin-right: 8px;
+            color: #d9687c;
+        }
+
+        /* PENDIDIKAN */
+
+        .pendidikan {
+            font-size: 19px;
+            color: #6c6a6e;
+            line-height: 1.45;
+        }
+
+        .edu-item {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .edu-dot {
+            width: 15px;
+            flex-shrink: 0;
+            color: #d9687c;
+        }
+
+        .edu-content {
+            flex: 1;
+        }
+
+        .tahun {
+            margin-left: 35px;
+            color: #777579;
+        }
+
+        /* PENGALAMAN */
+
+        .pengalaman,
+        .keahlian,
+        .kontak {
+            font-size: 19px;
+            color: #6c6a6e;
+            line-height: 1.6;
+        }
+
+        .pengalaman-item,
+        .keahlian-item,
+        .kontak-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .dot {
+            color: #d9687c;
+            margin-right: 10px;
+        }
+
+        .pengalaman {
+            margin-top: -2px;
+        }
+
+        .keahlian {
+            margin-top: 5px;
+        }
+
+        .kontak {
+            margin-top: 5px;
+        }
+
+        /* GARIS PINK */
+
+        .section::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #e98c9c;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        /* MOBILE */
+
+        @media screen and (max-width: 850px) {
+
+            body {
+                padding: 0;
+                background: #f8dfe4;
+            }
+
+            .cv {
+                width: 100%;
+                min-height: 100vh;
+                padding: 45px 28px 50px 35px;
+                box-shadow: none;
+                background: #fff8fa;
+            }
+
+            .nama {
+                width: 60%;
+                font-size: 37px;
+                margin-bottom: 125px;
+            }
+
+            .foto-box {
+                top: 65px;
+                right: 28px;
+                width: 135px;
+                height: 135px;
+                border-width: 7px;
+            }
+
+            .section h2 {
+                font-size: 22px;
+                padding: 7px 17px;
+            }
+
+            .data,
+            .pendidikan,
+            .pengalaman,
+            .keahlian,
+            .kontak {
+                font-size: 15px;
+            }
+
+            .data-row .label {
+                width: 45%;
+            }
+
+            .tahun {
+                margin-left: 20px;
+            }
+
+            .dots {
+                transform: scale(0.7);
+                transform-origin: top left;
+            }
+        }
+
+        /* PRINT */
+
+        @media print {
+
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .cv {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="cv">
+
+    <!-- POLA TITIK -->
+    <div class="dots top-left"></div>
+    <div class="dots top-right"></div>
+    <div class="dots bottom-right"></div>
+
+    <!-- FOTO -->
+    <div class="foto-box">
+        <img src="foto.jpg" alt="Foto Febri Maharani">
+    </div>
+
+    <!-- NAMA -->
+    <div class="nama">
+        FEBRI<br>
+        MAHARANI
+    </div>
+
+    <!-- DATA PRIBADI -->
+    <div class="section">
+
+        <h2>DATA PRIBADI</h2>
+
+        <div class="data">
+
+            <div class="data-row">
+                <div class="label">
+                    <span class="bullet">•</span>
+                    Nama
+                </div>
+                <div class="isi">
+                    : Febri Maharani
+                </div>
+            </div>
+
+            <div class="data-row">
+                <div class="label">
+                    <span class="bullet">•</span>
+                    Tempat, Tanggal Lahir
+                </div>
+                <div class="isi">
+                    : Penara, 08 Februari 2009
+                </div>
+            </div>
+
+            <div class="data-row">
+                <div class="label">
+                    <span class="bullet">•</span>
+                    Jenis Kelamin
+                </div>
+                <div class="isi">
+                    : Perempuan
+                </div>
+            </div>
+
+            <div class="data-row">
+                <div class="label">
+                    <span class="bullet">•</span>
+                    Kewarganegaraan
+                </div>
+                <div class="isi">
+                    : Indonesia
+                </div>
+            </div>
+
+            <div class="data-row">
+                <div class="label">
+                    <span class="bullet">•</span>
+                    Status
+                </div>
+                <div class="isi">
+                    : Pelajar
+                </div>
+            </div>
+
+            <div class="data-row">
+                <div class="label">
+                    <span class="bullet">•</span>
+                    Alamat
+                </div>
+                <div class="isi">
+                    : Sumatera Utara
+                </div>
+            </div>
+
+            <div class="data-row">
+                <div class="label">
+                    <span class="bullet">•</span>
+                    Email
+                </div>
+                <div class="isi">
+                    : febrimaharani75@gmail.com
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PENDIDIKAN -->
+    <div class="section">
+
+        <h2>PENDIDIKAN</h2>
+
+        <div class="pendidikan">
+
+            <div class="edu-item">
+
+                <div class="edu-dot">
+                    •
+                </div>
+
+                <div class="edu-content">
+
+                    SMK Awal Karya Pembangunan Galang
+
+                    <span class="tahun">
+                        (2024-2027)
+                    </span>
+
+                    <br>
+
+                    <span class="tahun">
+                        Rekayasa Perangkat Lunak (RPL)
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PENGALAMAN -->
+    <div class="section">
+
+        <h2>PENGALAMAN</h2>
+
+        <div class="pengalaman">
+
+            <div class="pengalaman-item">
+                <span class="dot">•</span>
+                <span>PKL — Tata Usaha</span>
+            </div>
+
+            <div class="pengalaman-item">
+                <span class="dot">•</span>
+                <span>Menginput dan mencatat data surat masuk</span>
+            </div>
+
+            <div class="pengalaman-item">
+                <span class="dot">•</span>
+                <span>Mencatat surat pada buku agenda dan lembar disposisi</span>
+            </div>
+
+            <div class="pengalaman-item">
+                <span class="dot">•</span>
+                <span>Mengarsipkan dokumen dan surat</span>
+            </div>
+
+            <div class="pengalaman-item">
+                <span class="dot">•</span>
+                <span>Mengantar surat ke bagian yang dituju</span>
+            </div>
+
+            <div class="pengalaman-item">
+                <span class="dot">•</span>
+                <span>Membantu pekerjaan administrasi Tata Usaha</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- KEAHLIAN -->
+    <div class="section">
+
+        <h2>KEAHLIAN</h2>
+
+        <div class="keahlian">
+
+            <div class="keahlian-item">
+                <span class="dot">•</span>
+                <span>HTML & CSS</span>
+            </div>
+
+            <div class="keahlian-item">
+                <span class="dot">•</span>
+                <span>JavaScript</span>
+            </div>
+
+            <div class="keahlian-item">
+                <span class="dot">•</span>
+                <span>PHP</span>
+            </div>
+
+            <div class="keahlian-item">
+                <span class="dot">•</span>
+                <span>MySQL / SQL</span>
+            </div>
+
+            <div class="keahlian-item">
+                <span class="dot">•</span>
+                <span>Microsoft Word & Excel</span>
+            </div>
+
+            <div class="keahlian-item">
+                <span class="dot">•</span>
+                <span>Pengembangan Website</span>
+            </div>
+
+            <div class="keahlian-item">
+                <span class="dot">•</span>
+                <span>Kerja Sama Tim</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- KONTAK -->
+    <div class="section">
+
+        <h2>KONTAK</h2>
+
+        <div class="kontak">
+
+            <div class="kontak-item">
+                <span class="dot">•</span>
+                <span>+62 838-9840-6877</span>
+            </div>
+
+            <div class="kontak-item">
+                <span class="dot">•</span>
+                <span>febrimaharani75@gmail.com</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
